@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="description" content="Conectamos trabajadores con empresas en segundos, no horas. Encuentra tu empleo ideal o contrata personal en gastronomía, hotelería y eventos en Lima, Perú.">
+    <meta property="og:image" content="/assets/dist/images/logo-empleago-fondorojo.png">
+
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5995927408396742"
+     crossorigin="anonymous"></script>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+        crossorigin="anonymous">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.css">
+
+    <!-- Navigation bar Script -->
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <!-- End of Navigation bar Script -->
+
+    <title>EmpleaGO | Encuentra trabajo y recluta personal en gastronomía, hotelería y eventos en Perú</title>
+
+    <style>
+        body {
+          display: flex;
+          flex-flow: column nowrap;
+          min-height: 100vh;
+          margin: 0;
+        }
+        .custom-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh; /* 100% of the viewport height */
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+
+        #employee-panel,
+        #employer-panel {
+            flex: 1;
+        }
+
+        .panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            position: relative;
+        }
+
+        .image-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .doodle-image {
+            max-height: 80px; /* Adjust the height as needed */
+        }
+
+        #employee-panel {
+            background-color: #2b4dff;
+        }
+
+        #employee-panel h1 {
+            text-align: center;
+        }
+
+        #employer-panel {
+            background-color: #ff5757;
+        }
+
+        #employer-panel h1 {
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px;
+            font-size: 18px;
+            text-decoration: none;
+            color: white;
+            background-color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: auto; /* Set width to auto */
+        }
+
+        .button:hover {
+            background-color: #333;
+        }
+
+        /* Media query for desktop devices */
+        @media (min-width: 768px) {
+            .custom-container {
+                flex-direction: row;
+            }
+
+            #employee-panel,
+            #employer-panel {
+                flex: 1;
+                order: 1;
+            }
+
+            #employer-panel {
+                order: 2;
+            }
+        }
+    </style>
+    <!--  Fin del diseño css del Landing -->
+</head>
+
+<body>
+    <!-- Navigation bar      -->
+    <div id="nav-placeholder"></div>
+
+    <script>
+        jQuery(function ($) {
+            $("#nav-placeholder").load("../navigation-bar/nav.html");
+        });
+    </script>
+    <!-- End of Navigation bar -->
+
+    <!-- Cuerpo del landing page HTML -->
+    <div class="custom-container">
+        <div class="panel" id="employee-panel">
+            <div class="image-container">
+                <img src="https://empleago.com/assets/dist/images/homepage/Logo-Chef-Home.png"
+                    alt="Chef Doodle" class="doodle-image">
+            </div>
+            <h1>¿Buscas Trabajo?</h1>
+            <p>¡Encuentra tu trabajo ideal con nosotros!</p>
+            <a href="https://www.empleago.com/busco-trabajo" class="button">Explorar Empleos</a>
+            <!-- Add more content or customize as needed -->
+        </div>
+
+        <div class="panel" id="employer-panel">
+            <div class="image-container">
+                <img src="https://empleago.com/assets/dist/images/homepage/Logo-Restaurant-Home.png"
+                    alt="Restaurant Doodle" class="doodle-image">
+            </div>
+            <h1>¿Buscando al Mejor Talento?</h1>
+            <p>¡Conéctate con candidatos calificados!</p>
+            <a href="https://www.empleago.com/quiero-contratar" class="button">Contrata</a>
+            <!-- Add more content or customize as needed -->
+        </div>
+    </div>
+    <!-- Fin del Cuerpo del landing page HTML -->
+</body>
+
+</html>
