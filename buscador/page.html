@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+
+    html, body {
+      height: 300px;
+      margin: 0;
+    }
+ 
+    iframe#sandboxFrame {
+      height: 50vh;
+    }
+
+
+    body {
+      background-color: #f2f2f2;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: left;
+      margin: 0;
+    }
+
+    header {
+      grid-column: span 2; /* Span across both columns */
+    }
+
+    h1 {
+      font-size: 12px;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      text-align: left;
+      margin: 20px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      background-color: #f2f2f2;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* Use repeat() for two columns */
+      align-items: left;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0 2px;
+      color: #000000;
+      font-size: 12px;
+    }
+
+    select, input[type="text"] {
+      width: calc(100% - 12px);
+      padding: 8px;
+      margin: 2px 0 5px;
+      box-sizing: border-box;
+      border: 1px solid #2b4dff;
+      border-radius: 4px;
+      background-color: #2b4dff;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    input[type="button"] {
+      background-color: #ff5757;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 5px;
+      grid-column: span 2; /* Span across both columns */
+    }
+
+    input[type="checkbox"] {
+      margin-right: 5px;
+    }
+
+    input[type="checkbox"]:disabled {
+      filter: grayscale(80%);
+      cursor: not-allowed;
+    }
+
+    input[type="button"]:hover {
+      background-color: #d12f2f;
+    }
+
+    input[type="text"]::placeholder {
+    color: #ffffff;
+    }
+
+    .hidden {
+    display: none;
+    }
+
+  </style>
+  <base target="_top">
+</head>
+<body>
+  <form id="dataForm">
+  <header>
+    <h1>Selecciona como máximo 4 campos para tu búsqueda</h1>
+  </header>
+    <label><input type="checkbox" id="checkdistritoResidencia"> Distrito de Residencia</label>
+    <select id="distritoResidencia" name="distritoResidencia">
+      <option value="">Selecciona un distrito</option>
+      <option value="Ancón">Ancón</option>
+      <option value="Ate">Ate</option>
+      <option value="Barranco">Barranco</option>
+      <option value="Breña">Breña</option>
+      <option value="Carabayllo">Carabayllo</option>
+      <option value="Cercado De Lima">Cercado de Lima</option>
+      <option value="Chaclacayo">Chaclacayo</option>
+      <option value="Chorrillos">Chorrillos</option>
+      <option value="Cieneguilla">Cieneguilla</option>
+      <option value="Comas">Comas</option>
+      <option value="El Agustino">El Agustino</option>
+      <option value="Independencia">Independencia</option>
+      <option value="Jesús María">Jesús María</option>
+      <option value="La Molina">La Molina</option>
+      <option value="La Victoria">La Victoria</option>
+      <option value="Lince">Lince</option>
+      <option value="Los Olivos">Los Olivos</option>
+      <option value="Lurigancho">Lurigancho</option>
+      <option value="Lurín">Lurín</option>
+      <option value="Magdalena Del Mar">Magdalena del Mar</option>
+      <option value="Miraflores">Miraflores</option>
+      <option value="Pachacámac">Pachacámac</option>
+      <option value="Pucusana">Pucusana</option>
+      <option value="Pueblo Libre">Pueblo Libre</option>
+      <option value="Puente Piedra">Puente Piedra</option>
+      <option value="Punta Hermosa">Punta Hermosa</option>
+      <option value="Punta Negra">Punta Negra</option>
+      <option value="Rímac">Rímac</option>
+      <option value="San Bartolo">San Bartolo</option>
+      <option value="San Borja">San Borja</option>
+      <option value="San Isidro">San Isidro</option>
+      <option value="San Juan De Lurigancho">San Juan de Lurigancho</option>
+      <option value="San Juan De Miraflores">San Juan de Miraflores</option>
+      <option value="San Luis">San Luis</option>
+      <option value="San Martin de Porres">San Martin de Porres</option>
+      <option value="San Miguel">San Miguel</option>
+      <option value="Santa Anita">Santa Anita</option>
+      <option value="Santa María Del Mar">Santa María del Mar</option>
+      <option value="Santa Rosa">Santa Rosa</option>
+      <option value="Santiago De Surco">Santiago de Surco</option>
+      <option value="Surquillo">Surquillo</option>
+      <option value="Villa El Salvador">Villa el Salvador</option>
+      <option value="Villa Maria Del Triunfo">Villa Maria del Triunfo</option>
+    </select>
+
+    <label><input type="checkbox" id="checkedadMaxima"> Edad Máxima</label>
+    <input type="text" id="edadMaxima" name="edadMaxima" placeholder="Edad Máxima: Ej. 50" required>
+
+    <label><input type="checkbox" id="checkedadMinima"> Edad Mínima</label>
+    <input type="text" id="edadMinima" name="edadMinima" placeholder="Edad Mínima: Ej. 20" required>
+
+    <label><input type="checkbox" id="checkespecialidad"> Especialidad</label>
+    <select id="especialidad" name="especialidad">
+      <option value="">Elige una especialidad</option>
+      <option value="Bar">Bar</option>
+      <option value="Comida Árabe">Comida Árabe</option>
+      <option value="Comida Criolla y Peruana">Comida Criolla y Peruana</option>
+      <option value="Comida Rápida y Frituras">Comida Rápida y Frituras</option>
+      <option value="Catering y Eventos">Catering y Eventos</option>
+      <option value="Chifa">Chifa</option>
+      <option value="Hotelería">Hotelería</option>
+      <option value="Mexicana">Mexicana</option>
+      <option value="Panadería y Cafe">Panadería y Cafe</option>
+      <option value="Parrillas">Parrillas</option>
+      <option value="Pastas y Comida Italiana">Pastas y Comida Italiana</option>
+      <option value="Pescados y Mariscos">Pescados y Mariscos</option>
+      <option value="Pizzas">Pizzas</option>
+      <option value="Pollos y Brasas">Pollos y Brasas</option>
+      <option value="Postres">Postres</option>
+      <option value="Sushi y Comida Japonesa">Sushi y Comida Japonesa</option>
+    </select>
+
+    <label><input type="checkbox" id="checkestudios"> Estudios</label>
+    <select id="estudios" name="estudios">
+      <option value="">Selecciona estudios</option>
+      <option value="Educación Secundaria">Educación Secundaria</option>
+      <option value="Educación Técnica Incompleta">Educación Técnica Incompleta</option>
+      <option value="Educación Técnica Completa">Educación Técnica Completa</option>
+      <option value="Educación Universitaria Incompleta">Educación Universitaria Incompleta</option>
+      <option value="Educación Universitaria Completa">Educación Universitaria Completa</option>
+    </select>
+
+    <label><input type="checkbox" id="checkexpectativaSalarial"> Expectativa Salarial</label>
+    <input type="text" id="expectativaSalarial" name="expectativaSalarial" placeholder="Ingresa salario máximo" required>
+
+    <label><input type="checkbox" id="checktiempoExperiencia"> Experiencia Mínima</label>
+    <select id="tiempoExperiencia" name="tiempoExperiencia">
+      <option value="">Selecciona experiencia mínima</option>
+      <option value="Sin experiencia pero me interesa|Menos de 1 mes">Sin experiencia</option>
+      <option value="1 a 3 meses">1 a 3 meses</option>
+      <option value="3 meses a 1 año">3 meses a 1 año</option>
+      <option value="1 a 3 años">1 a 3 años</option>
+      <option value="3 a 5 años">3 a 5 años</option>
+      <option value="5 a 10 años">5 a 10 años</option>
+      <option value="10 años a más">10 años a más</option>
+    </select>
+
+    <label><input type="checkbox" id="checkfrecuenciaEmpleo"> Frecuencia Empleo</label>
+    <select id="frecuenciaEmpleo" name="frecuenciaEmpleo">
+      <option value="">Selecciona frecuencia empleo</option>
+      <option value="Empleos Temporales">Empleos Temporales</option>
+      <option value="Empleos Permanentes">Empleos Permanentes</option>
+      <option value="Empleos Part-Time">Empleos Part-Time</option>
+    </select>
+
+    <label><input type="checkbox" id="checkgenero"> Género</label>
+    <select id="genero" name="genero">
+      <option value="">Selecciona género</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+    </select>
+
+    <label><input type="checkbox" id="checknivelExcel"> Nivel de Excel</label>
+    <select id="nivelExcel" name="nivelExcel">
+      <option value="">Selecciona nivel de excel</option>
+      <option value="Básico">Básico</option>
+      <option value="Intermedio">Intermedio</option>
+      <option value="Avanzado">Avanzado</option>
+      <option value="No manejo Excel">No manejo Excel</option>
+    </select>
+
+    <label><input type="checkbox" id="checknivelIngles"> Nivel de Inglés</label>
+    <select id="nivelIngles" name="nivelIngles">
+      <option value="">Selecciona nivel de inglés</option>
+      <option value="Básico">Básico</option>
+      <option value="Intermedio">Intermedio</option>
+      <option value="Avanzado">Avanzado</option>
+      <option value="No hablo Inglés">No hablo Inglés</option>
+    </select>
+
+    <label><input type="checkbox" id="checkpuestoTrabajo"> Puesto de Trabajo</label>
+    <select id="puestoTrabajo" name="puestoTrabajo">
+      <option value="">Selecciona puesto</option>
+      <option value="Administrador del Local">Administrador del Local</option>
+      <option value="Anfitrión/a">Anfitrión/a</option>
+      <option value="Asistente Administrativo">Asistente Administrativo</option>
+      <option value="Asistente de Cocina">Asistente de Cocina</option>
+      <option value="Barista">Barista</option>
+      <option value="Bartender">Bartender</option>
+      <option value="Cajero / Counter">Cajero / Counter</option>
+      <option value="Chef / Jefe de Cocina">Chef / Jefe de Cocina</option>
+      <option value="Cocinero">Cocinero</option>
+      <option value="Jefe de Meseros">Jefe de Meseros</option>
+      <option value="Lavavajillas / Dishwasher">Lavavajillas / Dishwasher</option>
+      <option value="Limpieza y Mantenimiento">Limpieza y Mantenimiento</option>
+      <option value="Mesero/a">Mesero/a</option>
+    </select>
+
+    <!-- Inside the content of the first iframe -->
+    <input type="button" value="Seleccionar Campos" onclick="selectFields()" style="grid-column: span 2; margin-top: 10px;">
+    <input type="button" value="Buscar" onclick="submitForm()" style="grid-column: span 2; margin-top: 10px; display: none;">
+    <input type="button" value="Regresar" onclick="goBack()" style="grid-column: span 2; margin-top: 10px; display: none;">
+
+
+  </form>
+
+    <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('click', function () {
+          handleCheckboxClick(checkbox.id.replace('check', ''));
+        });
+      });
+      // Initial setup to show only checkbox labels
+      hideAllFields();
+      var allCheckboxLabels = document.querySelectorAll('label');
+      allCheckboxLabels.forEach(function (label) {
+        label.classList.remove('hidden');
+      });
+      submitEmptyForm()
+    });
+
+    var selectedFieldsCount = 0;
+    var previousSelectedFields = [];
+
+    function handleCheckboxClick(fieldName) {
+      var checkbox = document.getElementById('check' + fieldName);
+
+      // Check if the count is less than 4 before updating
+      if (checkbox.checked && selectedFieldsCount < 4) {
+        selectedFieldsCount++;
+      } else if (!checkbox.checked && selectedFieldsCount > 0) {
+        selectedFieldsCount--;
+      }
+
+      // Disable remaining checkboxes if the limit is reached
+      var allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+      allCheckboxes.forEach(function (cb) {
+        if (!cb.checked && selectedFieldsCount >= 4) {
+          cb.disabled = true;
+        } else {
+          cb.disabled = false;
+        }
+      });
+    }
+
+    function getSelectedFields() {
+      var selectedFields = [];
+      var allFields = document.querySelectorAll('input[type="checkbox"]');
+      allFields.forEach(function (field) {
+        if (field.checked) {
+          selectedFields.push(field.id.replace('check', ''));
+        }
+      });
+      return selectedFields;
+    }
+
+    function goBack() {
+      // Clear the values of the input fields
+      document.getElementById('genero').value = '';
+      document.getElementById('edadMinima').value = '';
+      document.getElementById('edadMaxima').value = '';
+      document.getElementById('frecuenciaEmpleo').value = '';
+      document.getElementById('estudios').value = '';
+      document.getElementById('puestoTrabajo').value = '';
+      document.getElementById('especialidad').value = '';
+      document.getElementById('tiempoExperiencia').value = '';
+      document.getElementById('distritoResidencia').value = '';
+      document.getElementById('nivelIngles').value = '';
+      document.getElementById('nivelExcel').value = '';
+      document.getElementById('expectativaSalarial').value = '';
+
+      // Hide the current selection (input fields)
+      hideAllFields();
+
+      // Show the previous selection (labels and checkboxes)
+      var allCheckboxLabels = document.querySelectorAll('label');
+      allCheckboxLabels.forEach(function (label) {
+        label.classList.remove('hidden');
+      });
+
+      // Toggle the visibility of buttons
+      document.querySelector('input[value="Seleccionar Campos"]').style.display = 'block';
+      document.querySelector('input[value="Buscar"]').style.display = 'none';
+      document.querySelector('input[value="Regresar"]').style.display = 'none';
+      
+      // Disable remaining checkboxes if the limit is reached
+      var remainingCheckboxes = document.querySelectorAll('input[type="checkbox"]:not(:checked)');
+      if (selectedFieldsCount >= 4) {
+        remainingCheckboxes.forEach(function (cb) {
+          cb.disabled = true;
+        });
+      }
+    }
+        
+
+    function selectFields() {
+      var selectedFields = getSelectedFields();
+
+      // Check if the number of selected fields exceeds the limit
+      if (selectedFields.length > 4) {
+        alert("You can only select a maximum of 4 fields.");
+        return;
+      }
+
+      // Save the current selection
+      previousSelectedFields = selectedFields;
+
+      // Hide all fields and labels
+      hideAllFields();
+
+      // Show selected fields
+      selectedFields.forEach(function (fieldName) {
+        var inputField = document.getElementById(fieldName);
+        if (inputField) {
+          inputField.classList.remove('hidden');
+        }
+      });
+      // Hide all labels
+        var allLabels = document.querySelectorAll('label');
+        allLabels.forEach(function (label) {
+          label.classList.add('hidden');
+        });
+
+      // Toggle the visibility of buttons
+      document.querySelector('input[value="Seleccionar Campos"]').style.display = 'none';
+      document.querySelector('input[value="Buscar"]').style.display = 'block';
+      document.querySelector('input[value="Regresar"]').style.display = 'block';
+    }
+
+      function submitForm() {
+        var genero = document.getElementById('genero').value;
+        var edadMinima = document.getElementById('edadMinima').value;
+        var edadMaxima = document.getElementById('edadMaxima').value;
+        var frecuenciaEmpleo = document.getElementById('frecuenciaEmpleo').value;
+        var estudios = document.getElementById('estudios').value;
+        var puestoTrabajo = document.getElementById('puestoTrabajo').value;
+        var especialidad = document.getElementById('especialidad').value;
+        var tiempoExperiencia = document.getElementById('tiempoExperiencia').value;
+        var distritoResidencia = document.getElementById('distritoResidencia').value;
+        var nivelIngles = document.getElementById('nivelIngles').value;
+        var nivelExcel = document.getElementById('nivelExcel').value;
+        var expectativaSalarial = document.getElementById('expectativaSalarial').value;
+
+        google.script.run.withSuccessHandler(function () {
+          // Send a message after cells are updated
+          if (window.parent !== window.top) {
+            console.log("Sending message from iframe1 to parent window after update");
+            window.top.postMessage("cellsUpdated", '*');
+          }
+          }).updateCells(
+            genero,
+            edadMinima,
+            edadMaxima,
+            frecuenciaEmpleo,
+            estudios,
+            puestoTrabajo,
+            especialidad,
+            tiempoExperiencia,            
+            distritoResidencia,
+            nivelIngles,
+            nivelExcel,
+            expectativaSalarial
+          );
+      }
+
+  function submitEmptyForm() {
+  // List of element IDs to clear
+  var elementIds = [
+    'genero',
+    'edadMinima',
+    'edadMaxima',
+    'frecuenciaEmpleo',
+    'estudios',
+    'puestoTrabajo',
+    'especialidad',
+    'tiempoExperiencia',
+    'distritoResidencia',
+    'nivelIngles',
+    'nivelExcel',
+    'expectativaSalarial'
+  ];
+
+  // Iterate through each element ID and set its value to an empty string
+  elementIds.forEach(function (elementId) {
+    document.getElementById(elementId).value = "";
+  });
+
+  // Call the updateCells function with empty values
+  google.script.run.withSuccessHandler(function () {
+    // Send a message after cells are updated
+    if (window.parent !== window.top) {
+      console.log("Sending message from iframe1 to parent window after update new lease");
+      window.top.postMessage("cellsUpdated", '*');
+    }
+  }).updateCells(
+    "", // genero
+    "", // edadMinima
+    "", // edadMaxima
+    "", // frecuenciaEmpleo
+    "", // estudios
+    "", // puestoTrabajo
+    "", // especialidad
+    "", // tiempoExperiencia
+    "", // distritoResidencia
+    "", // nivelIngles
+    "", // nivelExcel
+    ""  // expectativaSalarial
+  );
+}
+
+    function hideAllFields() {
+      var allFields = document.querySelectorAll('select, input[type="text"]');
+      allFields.forEach(function (field) {
+        field.classList.add('hidden');
+      });
+
+      var allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+      allCheckboxes.forEach(function (checkbox) {
+        checkbox.disabled = false;
+      });
+    }
+
+    // Updated function to show selected fields
+    function showSelectedFields(selectedFields) {
+      hideAllFields();
+      var visibleCount = 0;
+
+      selectedFields.forEach(function (fieldName) {
+        var inputField = document.getElementById(fieldName);
+        if (inputField) {
+          inputField.classList.remove('hidden');
+          visibleCount++;
+        }
+      });
+
+      // Disable remaining checkboxes if the limit is reached
+      var allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+      allCheckboxes.forEach(function (checkbox) {
+        if (visibleCount >= 4 && !checkbox.checked) {
+          checkbox.disabled = true;
+        } else {
+          checkbox.disabled = false;
+        }
+      });
+
+      // Show the submit button after fields are selected
+      document.querySelector('input[value="Buscar"]').style.display = 'block';
+      document.querySelector('input[value="Regresar"]').style.display = 'block';
+    }
+
+    </script>
+
+</body>
+</html>
