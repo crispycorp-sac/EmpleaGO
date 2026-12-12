@@ -1,0 +1,484 @@
+* {
+  font-family: 'DM Sans', sans-serif;
+}
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+.bg-red{
+  background: #FF5757;
+  background-size: contain;
+  background-position: top center;
+  opacity: 1;
+}
+.text-red {
+  color: #FF5757;
+}
+a:hover.text-red.link-underline {
+  -webkit-text-decoration-color: #FF5757 !important;
+  text-decoration-color: #FF5757 !important;
+}
+.title-footer {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  font-size: 50px;
+  font-weight: 900;
+  max-width: 750px;
+}
+.btn-lg {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  background: #2B4DFF;
+  border-radius: 2rem;
+}
+main h2 {
+  font-size: 50px;
+  font-weight: 700;
+}
+p.lead {
+  font-size: 1.5rem;
+}
+.fs-1 {
+    font-size: 50px !important;
+}
+span.numero {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+}
+.text-primary {
+  color: #2B4DFF;
+}
+.bg-primary{
+  background: #2B4DFF !important;
+  opacity: 1;
+}
+.back-img-02,
+.back-img-01 {
+  overflow: auto;
+}
+.back-img-02 p,
+.back-img-01 p {
+  position: relative;
+  z-index: 3;
+}
+.back-img-01:after,
+.back-img-01:before,
+.back-img-02:after,
+.back-img-02:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+.back-img-01:before {
+  background: url("/assets/dist/images/imagen-01-empleo-go.jpg") center no-repeat;
+  background-size: cover;
+  
+}
+.back-img-02:before {
+  background: url("/assets/dist/images/imagen-02-empleo-go.jpg") center no-repeat;
+  background-size: cover;
+}
+.back-img-01:after,
+.back-img-02:after {
+  background: rgb(0,0,0);
+  background: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+
+}
+.backgorund-empleos {
+  background: url("/assets/dist/images/background-home.png") no-repeat;
+  background-position: right bottom;
+  background-size: 700px;
+  z-index: 1;
+}
+.fs-100 {
+  font-size: 150px;
+}
+.link-video a {
+  margin-top: 10rem;
+  margin-bottom: 10rem;
+  width: 300px;
+  height: 300px;
+  opacity: 0.75;
+  -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+.link-video a i {
+  line-height: 300px;
+}
+.link-video a:hover {
+  opacity: 1.0;
+}
+.video-container {
+  position: relative;
+  padding-bottom: 56%;
+  padding-top: 0px;
+  height: 0;
+  line-height:0px;
+  width: 100%;
+}
+.video-container iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+.bg-glass {
+  /* From https://css.glass */
+  background: white; 
+  backdrop-filter: blur(5.7px);
+  -webkit-backdrop-filter: blur(5.7px);
+}
+.card-scale {
+  transform: scale(0.78) !important;
+}
+.barra_azul {
+  position: relative;
+}
+.barra_azul:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 30%;
+  transform: translate(-50%, -50%);
+  background: #2B4DFF !important;
+}
+.adornos {
+  position: relative;
+}
+.adornos:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -60px;
+  width: 40px;
+  height: 22px;
+  background: url("/assets/dist/images/puntos.png") center no-repeat;
+  background-size: 100%;
+}
+.adornos:after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  background: url("/assets/dist/images/arco.png") center no-repeat;
+  background-size: 100%;
+}
+.back-section-01,
+.back-section-02,
+.back-section-03 {
+  position: relative;
+}
+.back-section-03{
+  background-color: #2B4DFF;
+}
+.back-section-03 .btn-lg {
+  background-color: #FF5757;
+}
+.back-section-01:before {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 70%;
+  height: 10%;
+  background: url("/assets/dist/images/cuadros.png") no-repeat;
+  background-position: bottom right;
+  background-size: 100%;
+}
+.back-section-01:after,
+.back-section-02:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0px;
+  width: 20%;
+  height: 100%;
+  background: url("/assets/dist/images/back-section-01.png") no-repeat;
+  background-position: center left;
+  background-size: contain;
+  z-index: -1;
+}
+.back-section-02:before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 30%;
+  background: url("/assets/dist/images/cuadros-1.png") no-repeat;
+  background-position: top center;
+  background-size: cover;
+  z-index: -1;
+}
+.regular .card,
+.regular-2 .card {
+  position: relative;
+}
+.regular .card:before,
+.regular-2 .card:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -60px;
+  width: 40px;
+  height: 22px;
+  background: url("/assets/dist/images/puntos.png") center no-repeat;
+  background-size: 100%;
+}
+.back-section-03:before {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  width: 30%;
+  height: 50%;
+  background: url("/assets/dist/images/arco-03.png") no-repeat;
+  background-position: bottom left;
+  background-size: contain;
+}
+.back-section-03:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0px;
+  width: 10%;
+  height: 100%;
+  background: url("/assets/dist/images/arco-04.png") no-repeat;
+  background-position: top right;
+  background-size: contain;
+  z-index: -1;
+}
+.arrow-icon,
+.arrow-line {
+  position: relative;
+}
+.arrow-icon:before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 20px solid #2B4DFF;
+  border-right: 0;
+  z-index: -1;
+  top: 50%;
+  left: 28%;
+  transform: translate(0, -50%);
+}
+.arrow-line:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 10px;
+  background: #2B4DFF;
+  z-index: -1;
+  transform: translate(0, -50%);
+}
+.card-scale-0 h6 a,
+.card-scale h6 a {
+  text-decoration: none;
+  color: #212529;
+}
+.regular h4 a,
+.regular-2 h4 a {
+  text-decoration: none;
+}
+.wave-content-2,
+.wave-content {
+  position: relative;
+}
+.wave-content-2:before,
+.wave-content:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 5px;
+  top: -1px;
+  left: 0;
+  background: #FF5757;
+  z-index: 0;
+}
+.wave-content-2:before {
+  bottom: -1px;
+  top: auto;
+}
+.regular .card .card-body img.img-fluid,
+.regular-2 .card .card-body img.img-fluid {
+  max-height: 190px !important;
+  width: auto !important;
+  max-width: unset !important;
+  margin: 0 auto;
+}
+.text-iphone {
+  min-height: 440px;
+}
+.text-iphone .p-text-iphone {
+  position: absolute;
+  width: 80%;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 1399px) {
+  .arrow-icon:before {
+    left: 25%;
+  }
+  .arrow-line:after {
+    left: 45%;
+  }
+  .backgorund-empleos {
+    background-size: 725px;
+  }
+  .bg-red{
+    background-size: 125%;
+  }
+  .text-iphone {
+    min-height: 400px;
+  }
+}
+@media (max-width: 1199px) {
+  .arrow-icon:before {
+    left: 20%;
+  }
+  .arrow-line:after {
+    left: 45%;
+  }
+  .backgorund-empleos {
+    background-position: center bottom;
+    background-size: 700px;
+  }
+  .bg-red{
+    background-size: 200%;
+  }
+}
+@media (max-width: 991px) {
+  .arrow-icon:before {
+    left: 5%;
+  }
+  .arrow-line:after {
+    left: 40%;
+  }
+  .backgorund-empleos {
+    background-size: 700px;
+  }
+  .barra_azul:before {
+    width: 30%;
+    height: 30%;
+  }
+  .bg-red{
+    background-size: 250%;
+  }
+}
+@media (max-width: 767px) {
+  .arrow-icon:before {
+    border-style: solid;
+    border-top: 20px solid #2B4DFF;
+    border-bottom: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    z-index: -1;  
+    top: -30%;
+    left: 50%;
+    transform: translate(-50%, 0);
+  }
+  .arrow-line:after {
+    content: unset;
+  }
+  p.p-arrow-line {
+    position: relative;
+  }
+  p.p-arrow-line:after {
+    content: "";
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    width: 8px;
+    height: 5rem;
+    background: #2B4DFF;
+    z-index: -1;
+    transform: translate(-50%, 0);
+  }
+  .bg-red{
+    background-size: 300%;
+  }
+}
+@media (max-width: 575px) {
+  .text-iphone {
+    min-height: 360px;
+  }
+  .title-footer {
+    font-size: 40px;
+  }
+  main h2 {
+    font-size: 36px;
+  }
+  .bg-red{
+    background-size: 600%;
+  }
+  .text-iphone p.fs-5 {
+    font-size: 1em !important;
+  }
+  .sticky-top img {
+      max-height: 40px !important;
+  }
+  .sticky-top .fs-4 {
+      font-size: 1rem !important;
+  }
+  .bg-glass-mobile {
+      /* From https://css.glass */
+      background: rgba(255, 255, 255, 1);
+      backdrop-filter: blur(5.7px);
+      -webkit-backdrop-filter: blur(5.7px);
+  }
+  .back-section-02:before {
+    background-size: 250%;
+  }
+}
+@media (max-width: 380px) {
+  .text-iphone {
+    min-height: 360px;
+  }
+  .card-scale-0 .card-body .col-9 p.small ,
+  .card-scale .card-body .col-9 p.small {
+    font-size: .80em;
+  }
+  .title-footer {
+    font-size: 30px;
+  }
+  .content-iphone {
+    padding: 0px !important;
+  }
+  .content-iphone > div.px-5 {
+    padding: 0 2rem !important
+  }
+  .sticky-top img {
+      max-height: 30px !important;
+  }
+  .scale-iphone {
+      padding-left: 0.75rem !important;
+  }
+}
+.slick-slide h4.text-primary.text-uppercase {
+  height: 70px;
+  text-align: center;
+}
+.icon-location{
+  display: inline !important;
+  width: 13px;
+  margin-right: 7px;
+}

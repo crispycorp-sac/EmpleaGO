@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="/assets/dist/images/logo-empleago-fondorojo.png">
+    <meta name="description" content="Encuentra tu candidato ideal en segundos con nuestro buscador de candidatos para el rubro de gastronomía, hoteles y eventos en Perú. Gratis. ">
+
+    <title>EmpleaGO | Buscador de Candidatos</title>
+    <!-- Navigation bar Script -->
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <!-- End of Navigation bar Script -->
+        <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <!-- Load the Google Sheets API -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <style>
+        header {
+            color: white;
+            text-align: center;
+            padding: 10px;
+            background-color: #ff5757;
+        }
+     
+        #main-body {
+            background-color: #f2f2f2 !important;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f2f2f2;
+            line-height: 1;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 9px 15px -4px #ccc,   /* Top shadow */
+            0 -9px 15px -4px #ccc,  /* Bottom shadow */
+            12px 0 15px -4px #ccc,   /* Right shadow */
+            -12px 0 15px -4px #ccc;  /* Left shadow */
+            border-radius:10px;
+        }
+
+        #main-body .container {
+            width: 99vw !important;
+            max-width: 99vw !important;
+        } 
+        #carouselEmpleados {
+            width: 90vw;
+            display: flex;
+            flex-direction: column;
+        } 
+
+        .cardCarousel {
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #e1e5ea;
+            border-radius: 10px;
+            background: #fff;
+            overflow: scroll;
+            height: auto; /* Set height to auto */
+            flex-shrink: 0; /* Prevent cards from shrinking */
+            display: flex;
+            flex-direction: column;
+
+        }
+        .cardCarousel:hover {
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cardCarousel:hover {
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .container-buscador {
+            width: 100%;
+            height: 52vh;
+            overflow: hidden; /* Hide any overflow */
+        }
+        
+        #iframe1 {
+            width: 100%;
+            height: 100%;
+            border: none; /* Remove iframe border */
+            overflow: hidden;
+        }
+        
+        .first-line {
+            font-size: 11px;
+            color: #888; /* Light grey color */
+        }
+
+        .second-line {
+            font-weight: bold;
+            font-size: 22px;
+            color: #2b4dff;
+            text-align: center;
+        }
+        
+        .fourteenth-line {
+            font-size: 14px;
+            color: #888; /* Light grey color */
+        }
+        
+        .linePrefix {
+            font-weight: bold;
+        }
+        
+
+        .experienciaTable {
+          margin-bottom: 20px;
+          border: 1px solid #ddd;
+          border-collapse: collapse;
+          width: 100%;
+          border-radius: 10px;
+        }
+        
+        .experienciaTable tr {
+          padding: 8px;
+          text-align: center;
+          font-size: 14px;
+          color: #888; /* Light grey color */
+          line-height: 1.2;
+        }
+        
+        .experienciaTable tr:first-child {
+          background-color: #ff5757;
+          font-size: 18px;
+          color: white;
+          text-align: center;
+        }
+        
+        .experienciaTable td {
+          padding: 7px;
+        }
+        
+        .ver-mas-button {
+          align-self: center;
+          margin-top: 10px;
+          color: white;
+          background: #ff5757;
+          border: transparent;
+          border-radius: 10px;
+          padding: 6px;
+          padding-right: 10px;
+          padding-left: 10px;
+          cursor: pointer;
+        }
+        .contact-button {
+        align-self: center;
+        margin-top: 10px;
+        color: white;
+        background: #ff5757;
+        border: transparent;
+        border-radius: 10px;
+        padding: 6px;
+        padding-right: 10px;
+        padding-left: 10px;
+        }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 999;
+  }
+
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background-color: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 75%; /* Adjusted to fit 75% of the screen */
+    max-height: 80vh; /* Adjusted to have a maximum height with vertical scrolling if needed */
+    overflow-y: auto; /* Allow vertical scrolling if the content is too long */
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    color: #333;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .button-container {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .popup-content {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    #paginationContainer {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+    align-items: center;
+    }
+    
+    .pagination-button {
+          align-self: center;
+          margin-top: 10px;
+          color: white;
+          background: #2b4dff;
+          border: transparent;
+          border-radius: 10px;
+          padding: 6px;
+          padding-right: 10px;
+          padding-left: 10px;
+          cursor: pointer;
+          margin: 0 20px 0 20px;
+          }
+
+    .page-display {
+      margin: 0 10px;
+    }
+    ul {
+      list-style: none;
+    }
+    li {
+      position: relative;
+      padding: 10px;
+    }
+    li a {
+      color: gray;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    li:before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff5757;
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      transform: translateY(-40%);
+    }
+    
+    li:not(:last-child):after {
+      content: '';
+      width: 2px;
+      height: 100%;
+      background: #ff5757;
+      position: absolute;
+      left: -8px;
+      top: 50%;
+    }
+    .style-for-colIndex-7 {
+    font-weight: bold;
+    grid-column: span 2;
+    }
+    
+    .style-for-colIndex-8 {
+    grid-column: span 2;
+    }
+    
+    .style-for-colIndex-9 {
+    grid-column: span 2;
+    font-style: italic;
+    font-size: small;
+    color: #2b4dff;
+    }
+    
+    .style-for-colIndex-10 {
+    grid-row: 3;
+    grid-column: span 2;
+    font-style: italic;
+    font-size: small;
+    text-align: left;
+    color: #2b4dff;
+    }
+    
+    .style-for-colIndex-11 {
+    grid-row: 4;
+    grid-column: span 2;
+    font-style: italic;
+    font-size: small;
+    text-align: left;
+    color: #2b4dff;
+    }
+    .toggle-button{
+        width: 90%;
+        display: block;
+        margin: 0 auto;
+        align-self: center;
+        margin-top: 15px;
+        margin-bottom: 10px;
+        color: white;
+        background: #2b4dff;
+        border: transparent;
+        border-radius: 10px;
+        padding: 6px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+    .container-buscador {
+      overflow: hidden; /* Ensure content doesn't overflow */
+      transition: height 0.2s ease-in-out; /* Smooth height transition */
+    }
+    
+    .container-buscador.hidden { /* Apply when content is hidden */
+      height: 55px; /* Replace with desired button height */
+    }
+    
+    .content {
+      transition: opacity 0.2s ease-in-out; /* Smooth opacity transition */
+      display: contents;
+    }
+      
+    </style>
+</head>
+
+<body id="main-body">
+        <!-- Navigation bar      -->
+    <div id="nav-placeholder"></div>
+
+    <script>
+       jQuery(function ($) {
+           $("#nav-placeholder").load("../navigation-bar/nav.html");
+       });
+    </script>
+    <!-- End of Navigation bar -->
+    <header>
+        <h1>Encuentra tu candidato ideal</h1>
+    </header>
+    <!-- Write into Sheets -->
+        <div class="container-buscador hidden">
+          <button class="toggle-button">Haz click aquí para filtrar a los candidatos <i class="fa-solid fa-caret-down" style="color: #ffffff;"></i></button>
+          <div class="content">
+            <iframe id="iframe1" width="100%" height="100%"
+              src="https://script.google.com/macros/s/AKfycbx2gJxTmOxzz_Tmqw5ty7z2pIJxjJZLlkIfe8E9wIn3Iy60uBFHFzCWi6IB4kuZTFhBPA/exec"></iframe>
+          </div>
+        </div>
+        <script>
+        const toggleButtons = document.querySelectorAll('.toggle-button');
+        
+        toggleButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            const content = button.nextElementSibling;
+            const container = button.parentElement;
+        
+            content.style.opacity = content.style.opacity === '0' ? '1' : '0';
+            container.classList.toggle('hidden');
+        
+            // Update button text
+            button.textContent = container.classList.contains('hidden') ? 'Haz click aquí para filtrar a los candidatos' : 'Haz click aquí para ocultar los filtros';
+          });
+        });
+        </script>
+        <script>
+            function reloadDataContainer() {
+                console.log("Reloading the carouselEmpleados");
+                const container = document.getElementById('carouselEmpleados');
+                container.innerHTML = ''; // Clear the contents of the carouselEmpleados
+                fetchData(); // Fetch and display data again
+                currentPage = 1;
+            }
+        
+            // Event listener to handle postMessage from iframe1
+            window.addEventListener('message', function (event) {
+        
+            // Check data before taking action
+            if (event.data === 'cellsUpdated') {
+              // Wait for 1 second before reloading the carouselEmpleados
+              setTimeout(function () {
+                reloadDataContainer();
+              }, 500);
+            }
+            });
+        </script>
+    <!-- End Write into Sheets -->
+ 
+    <div class="container">
+        <h2>Perfiles más recientes</h2>
+        <div id="carouselEmpleados">
+            <!-- Data will be populated here dynamically -->
+        </div>
+    </div>
+    <div id="paginationContainer"></div>
+
+
+<script>
+
+// Define an array of prefixes for each line
+const linePrefixes = [
+  'Perfil Publicado: ',
+  '',
+  'Género: ',
+  'Edad: ',
+  'Distrito de Residencia: ',
+  'Estudios:<br>',
+  'Me interesan:<br>',
+  'Experiencia: ',
+  '',
+  '',
+  '',
+  '',
+  'Expectativa Salarial: ',
+  'Inglés: ',
+  'Conocimiento de Excel: ',
+  'ID: ',
+  /* ... add more as needed */
+];
+
+let data = [];
+let currentPage = 1;
+const cardsPerPage = 10;
+
+// Initialize the API client
+function init() {
+  gapi.client.init({
+    apiKey: 'AIzaSyCF8ijU5aohdevzn8IjONdt9S6Wgu-4a_U',
+    discoveryDocs: ["https://sheets.googleapis.com/$discovery/rest?version=v4"],
+  }).then(() => {
+    // Fetch and display data
+    fetchData();
+  });
+}
+
+// Fetch data from Google Sheets
+function fetchData() {
+  return gapi.client.sheets.spreadsheets.values.get({
+    spreadsheetId: '1Ul8WHirlGTA9MKsxWS-7KgSOkFflJBuL7eyeOrQ3Gy8',
+    range: 'Resultados Matching',
+  }).then(response => {
+    console.log(response.result); // Log the API response
+    const values = response.result.values;
+
+    // Check if the values array exists and has length
+    if (values && values.length > 0) {
+      // Check if the first value is '#N/A'
+      if (values[1][0] === '#N/A') {
+        // Display the error message
+        displayErrorMessage();
+      } else {
+        // Assign values to the global data variable
+        data = values;
+        // Display the data
+        displayData();
+      }
+    } else {
+      // Display the error message
+      displayErrorMessage();
+    }
+  });
+}
+
+// Load the Google Sheets API
+gapi.load('client', init);
+
+// Function to display data as cards on the page
+function displayData() {
+  const carouselEmpleados = document.getElementById('carouselEmpleados');
+  const maxRows = Math.min(data.length, 100);
+
+  // Define an array of column indices to display
+  const displayColumns = [0, 1, 4, [7, 8, 9, 10, 11], 12];
+
+  // Clear existing cards
+  carouselEmpleados.innerHTML = '';
+
+  // Calculate the starting and ending index for the current page
+  const endIndex = data.length - (currentPage - 1) * cardsPerPage;
+  const startIndex = Math.max(endIndex - cardsPerPage, 0);
+
+  for (let i = endIndex - 1; i > startIndex; i--) {
+    const cardCarousel = document.createElement('div');
+    cardCarousel.classList.add('cardCarousel');
+
+    displayColumns.forEach((colIndex) => {
+      let cellData = '';
+
+      if (Array.isArray(colIndex)) {
+        const p = document.createElement('p');
+        p.innerHTML = `<span class="linePrefix">Experiencia: </span>`;
+        cardCarousel.appendChild(p);
+        // If colIndex is an array, create a table with columns
+        createTimelineShort(colIndex, data[i], linePrefixes, cardCarousel);
+      } else {
+        // If colIndex is a single value, get data from that column
+        cellData = data[i][colIndex];
+
+        const p = document.createElement('p');
+
+        // Add a class for the first line
+        if (colIndex === 0) {
+          p.classList.add('first-line');
+        } else if (colIndex === 1) {
+          p.classList.add('second-line');
+        }
+
+        p.innerHTML = `<span class="linePrefix">${linePrefixes[colIndex]}</span>${cellData}`;
+        cardCarousel.appendChild(p);
+      }
+    });
+
+    // Add "Ver más" button to each card
+    const verMasButton = document.createElement('button');
+    verMasButton.innerText = 'Ver más';
+    verMasButton.classList.add('ver-mas-button');
+
+    // Add an event listener to the "Ver más" button
+    verMasButton.addEventListener('click', () => {
+      showPopup(data[i]);
+    });
+
+    cardCarousel.appendChild(verMasButton);
+    carouselEmpleados.appendChild(cardCarousel);
+  }
+
+  // Add pagination buttons based on the current page
+  addPaginationButtons();
+}
+
+// Function to add pagination buttons
+function addPaginationButtons() {
+  // Clear existing pagination buttons
+  const paginationContainer = document.getElementById('paginationContainer');
+  if (paginationContainer) {
+    paginationContainer.innerHTML = '';
+  } else {
+    // Create a container for pagination buttons
+    const paginationContainer = document.createElement('div');
+    paginationContainer.id = 'paginationContainer';
+    document.body.appendChild(paginationContainer);
+  }
+
+  // Add "Anterior" button if there is a previous page
+    if (currentPage > 1) {
+      const prevButton = createButton('< Anterior', 'pagination-button', () => {
+         currentPage--;
+         displayData(data);
+         // Scroll to the top of the page
+         window.scrollTo({
+            top: 350,
+            behavior: 'smooth'
+         });
+      });
+      paginationContainer.appendChild(prevButton);
+   }
+
+  // Display current page number
+  const pageDisplay = document.createElement('span');
+  pageDisplay.innerText = `Página ${currentPage}`;
+  pageDisplay.classList.add('page-display'); // Add a class for styling
+  paginationContainer.appendChild(pageDisplay);
+
+  // Add "Siguiente" button if there is a next page
+  const maxPages = Math.ceil(data.length / cardsPerPage);
+  if (currentPage < maxPages) {
+      const nextButton = createButton('Siguiente >', 'pagination-button', () => {
+         currentPage++;
+         displayData(data);
+         // Scroll to the top of the page
+         window.scrollTo({
+            top: 350,
+            behavior: 'smooth'
+         });
+      });
+      paginationContainer.appendChild(nextButton);
+   }
+
+// Display error message
+function displayErrorMessage() {
+  const carouselEmpleados = document.getElementById('carouselEmpleados');
+  const errorMessage = document.createElement('p');
+  errorMessage.innerText = 'No se encontró ningún candidato. Prueba cambiando los filtros.';
+  carouselEmpleados.appendChild(errorMessage);
+}
+}
+
+// Function to create and show the pop-up
+function showPopup(data) {
+  // Disable scrolling on the body element
+  document.body.style.overflow = 'hidden';
+
+  // Create the dark overlay
+  const overlay = document.createElement('div');
+  overlay.classList.add('overlay');
+  document.body.appendChild(overlay);
+
+  const popup = document.createElement('div');
+  popup.classList.add('popup');
+
+  // Create the "X" (close) button with Font Awesome icon
+  const closeBtn = document.createElement('button');
+  closeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  closeBtn.classList.add('close-button');
+  closeBtn.addEventListener('click', closePopup);
+
+  const content = document.createElement('div');
+  content.classList.add('popup-content');
+
+// Create the pop-up content dynamically based on the data and line prefixes
+const displayFields = [0, 1, 2, 3, 4, 5, 6, [7, 8, 9, 10, 11], 12, 13, 14, 15];
+
+displayFields.forEach((colIndex, index) => {
+  const container = document.createElement('div'); // Create a container for each field
+
+  if (Array.isArray(colIndex)) {
+    const p = document.createElement('p');
+    p.innerHTML = `<span class="linePrefix">Experiencia: </span>`;
+    container.appendChild(p);
+    // If colIndex is an array, create a table with columns
+    createTimelineFull(colIndex, data, linePrefixes, container);
+} else {
+    // If colIndex is a single value, get data from that column
+    const p = document.createElement('p');
+
+    // Add a class for the first line
+    if (colIndex === 0) {
+      p.classList.add('first-line');
+    } else if (colIndex === 1) {
+      p.classList.add('second-line');
+    }
+
+    // Create a generic template for the HTML content
+    const template = `<span class="linePrefix">${linePrefixes[colIndex]}</span>{VALUE}`;
+
+    // **Key modification:** Append all formatted values to a single string
+    const formattedValues = data[colIndex].split('\n').map(value => value.replace(/\n/g, '<br>')).join('<br>');
+
+    // **Add the formatted values to the template and set it as innerHTML**
+    const content = template.replace('{VALUE}', formattedValues);
+    p.innerHTML = content;
+
+    // **No need for additional line breaks**
+
+    container.appendChild(p);
+  }
+
+  content.appendChild(container);
+});
+
+    
+  // Add "Contactar" button to the pop-up and center it horizontally
+  const contactButton = document.createElement('button');
+  contactButton.innerText = 'Contactar';
+  contactButton.classList.add('contact-button');
+  contactButton.addEventListener('click', () => {
+    const codEmpValue = data[15];
+    const whatsappURL = `https://api.whatsapp.com/send/?phone=51906688394&text=Hola,%20quisiera%20obtener%20los%20datos%20del%20candidato%0a${encodeURIComponent(codEmpValue)}`;
+    window.open(whatsappURL, '_blank');
+  });
+
+  // Center the "Contactar" button horizontally
+  const buttonContainer = document.createElement('div');
+  buttonContainer.classList.add('button-container');
+  buttonContainer.appendChild(contactButton);
+
+  content.appendChild(buttonContainer);
+
+  popup.appendChild(closeBtn);
+  popup.appendChild(content);
+
+  document.body.appendChild(popup);
+
+  // Add event listeners to close the pop-up
+  overlay.addEventListener('click', closePopup);
+  document.addEventListener('keydown', handleEscapeKey);
+
+  // Function to close the pop-up
+  function closePopup() {
+    // Re-enable scrolling on the body element and remove the overlay when the pop-up is closed
+    document.body.style.overflow = 'auto';
+    document.body.removeChild(popup);
+    document.body.removeChild(overlay);
+
+    // Remove event listeners to prevent memory leaks
+    overlay.removeEventListener('click', closePopup);
+    document.removeEventListener('keydown', handleEscapeKey);
+  }
+
+  // Function to handle the "Escape" key press
+  function handleEscapeKey(event) {
+    if (event.key === 'Escape') {
+      closePopup();
+    }
+  }
+}
+
+function createTimelineShort(colIndex, rowData, linePrefixes, container) {
+  const ul = document.createElement('ul');
+  ul.classList.add('timeline');
+
+  const valuesCol0 = rowData[colIndex[0]].split('\n');
+  const valuesCol4 = rowData[colIndex[4]].split('\n');
+
+  // Initialize an empty seenValues set to track unique li combinations
+  const seenValues = new Set();
+
+  for (let i = 0; i < valuesCol0.length; i++) {
+    const key = `${valuesCol0[i]}-${valuesCol4[i]}`; // Create a unique key
+
+    // Check if the combination is already seen
+    if (!seenValues.has(key)) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.innerHTML = 
+        `<span class="style-for-colIndex-${colIndex[0]}">${valuesCol0[i]}</span> 
+        <span class="style-for-colIndex-${colIndex[4]}">${valuesCol4[i]}</span>`;
+      li.appendChild(a);
+      ul.appendChild(li);
+
+      // Add the key to the seenValues set
+      seenValues.add(key);
+    }
+  }
+
+  // Append the timeline to the container
+  container.appendChild(ul);
+}
+
+function createTimelineFull(colIndex, rowData, linePrefixes, container) {
+  const ul = document.createElement('ul');
+  ul.classList.add('timeline');
+
+  // Set to keep track of unique combinations
+  const seenValues = new Set();
+
+  // Split the values in the columns 0, 1, 2, 3, and 4 using '\n'
+
+  const valuesCol0 = rowData[colIndex[0]].split('\n');
+  const valuesCol1 = rowData[colIndex[1]].split('\n');
+  const valuesCol2 = rowData[colIndex[2]].split('\n');
+  const valuesCol3 = rowData[colIndex[3]].split('\n');
+  const valuesCol4 = rowData[colIndex[4]].split('\n');
+
+  // Iterate through the values and create list items
+  for (let i = 0; i < valuesCol0.length; i++) {
+    // Create a unique key for each combination
+     const key = `${valuesCol0[i]}-${valuesCol1[i]}-${valuesCol2[i]}-${valuesCol3[i]}-${valuesCol4[i]}`;
+
+    // Check for uniqueness
+    if (!seenValues.has(key)) {
+ 
+      console.log(key)
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+
+      const col1Value = valuesCol1[i];
+      const col1Span = `<span class="style-for-colIndex-${colIndex[1]}">${col1Value}</span>`;
+      const col3Value = valuesCol3[i];
+      const col3Span = `<span class="style-for-colIndex-${colIndex[3]}">${col3Value}</span>`;
+
+      a.innerHTML = `<span class="style-for-colIndex-${colIndex[0]}">${valuesCol0[i]}</span> `;
+      
+      if (col1Value !== "No Especifica") {
+        a.innerHTML += col1Span;
+      } else {
+        a.innerHTML += `<span style="display: none;">${col1Value}</span>`;
+      }
+
+      a.innerHTML += `<span class="style-for-colIndex-${colIndex[2]}">${valuesCol2[i]}</span> `;
+
+      if (col3Value !== "No Especifica - No Especifica") {
+        a.innerHTML += col3Span;
+      } else {
+        a.innerHTML += `<span style="display: none;">${col3Value}</span>`;
+      }
+
+      a.innerHTML += `<span class="style-for-colIndex-${colIndex[4]}">${valuesCol4[i]}</span>`;
+
+      li.appendChild(a);
+      ul.appendChild(li);
+
+      // Add the key to the set to track unique combinations
+      seenValues.add(key);
+    }
+  };
+
+  // Append the timeline after all lines are created
+  container.appendChild(ul);
+}
+
+// Create a button element with specified text, class, and click handler
+function createButton(text, className, clickHandler) {
+  const button = document.createElement('button');
+  button.innerText = text;
+  button.classList.add(className);
+  button.addEventListener('click', clickHandler);
+  return button;
+}
+
+</script>
+
+
+</body>
+
+</html>
